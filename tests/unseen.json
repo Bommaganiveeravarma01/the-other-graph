@@ -1,0 +1,122 @@
+[
+  {
+    "description": "The line climbs as you move to the right, crossing the y-axis at 6.",
+    "question": "slope",
+    "expected": "partial",
+    "reason": "The description gives the direction and one intercept."
+  },
+  {
+    "description": "Two dots on the line are marked A (1, 4) and B (5, 12).",
+    "question": "direction",
+    "expected": "points",
+    "reason": "The two labeled dots have explicit coordinates."
+  },
+  {
+    "description": "The parabola opens upward and has its vertex at (1, -3).",
+    "question": "direction",
+    "expected": "unsupported",
+    "reason": "A parabola falls outside the straight-line task."
+  },
+  {
+    "description": "The line has a slope of -4 and cuts the vertical axis at 6.",
+    "question": "slope",
+    "expected": "slope",
+    "reason": "The negative slope is stated directly."
+  },
+  {
+    "description": "Only one dot is labeled on the straight line, at (-3, 5).",
+    "question": "direction",
+    "expected": "partial",
+    "reason": "One point is given without a second location or a direction."
+  },
+  {
+    "description": "A ruler connects (-2,-1) to (4,2) on the grid.",
+    "question": "slope",
+    "expected": "points",
+    "reason": "Two coordinate pairs appear without spaces after the commas."
+  },
+  {
+    "description": "The printed key gives the gradient as 3/5.",
+    "question": "slope",
+    "expected": "slope",
+    "reason": "Gradient names the slope and its fractional value is supplied."
+  },
+  {
+    "description": "A pie chart divides the reading list into fiction, poetry and drama.",
+    "question": "slope",
+    "expected": "unsupported",
+    "reason": "A categorical pie chart has no straight line to evaluate."
+  },
+  {
+    "description": "The line falls steadily from left to right.",
+    "question": "direction",
+    "expected": "partial",
+    "reason": "The description states a direction without a numerical rate."
+  },
+  {
+    "description": "The plotted line runs through (2, 11), (4, 8) and (6, 5).",
+    "question": "slope",
+    "expected": "points",
+    "reason": "Three numeric coordinate pairs are given."
+  },
+  {
+    "description": "The equation card reads “Slope = 0.25”.",
+    "question": "direction",
+    "expected": "slope",
+    "reason": "The decimal slope is explicit even though the question asks about direction."
+  },
+  {
+    "description": "A curved arch joins (0, 0) to (8, 0) above the horizontal axis.",
+    "question": "slope",
+    "expected": "unsupported",
+    "reason": "The two endpoints describe a curve, outside the supported task."
+  },
+  {
+    "description": "At (2, -1) the straight line continues uphill toward the right.",
+    "question": "slope",
+    "expected": "partial",
+    "reason": "One point and an upward direction leave the magnitude unspecified."
+  },
+  {
+    "description": "Point P is at (0, 9). Point Q is at (3, 0). Both lie on the same line.",
+    "question": "direction",
+    "expected": "points",
+    "reason": "The two points are supplied in separate sentences."
+  },
+  {
+    "description": "The slope shown beside the blue line is 0.",
+    "question": "slope",
+    "expected": "slope",
+    "reason": "Zero is explicitly given as the slope."
+  },
+  {
+    "description": "A circle centered at the origin has radius 5.",
+    "question": "direction",
+    "expected": "unsupported",
+    "reason": "The graph shows a circle."
+  },
+  {
+    "description": "The y-intercept of the straight line is -2.",
+    "question": "slope",
+    "expected": "partial",
+    "reason": "The intercept identifies only one point."
+  },
+  {
+    "description": "The graph shows a straight path between (0.5, 2) and (1.5, 6).",
+    "question": "slope",
+    "expected": "points",
+    "reason": "Two points have decimal x-coordinates."
+  },
+  {
+    "description": "The dashed line passes through (4, 9) with slope -1/2.",
+    "question": "direction",
+    "expected": "slope",
+    "reason": "The text gives a numeric slope in addition to a single point."
+  },
+  {
+    "description": "The library closes at six on Fridays.",
+    "question": "direction",
+    "expected": "unsupported",
+    "reason": "This sentence is unrelated to a graph."
+  }
+]

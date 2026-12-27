@@ -1,0 +1,254 @@
+{
+  "project": "The Other Graph",
+  "version": 1,
+  "purpose": "Ten synthetic acceptance cases for the proposed teacher review tool. These are expected outcomes, not completed test runs.",
+  "conventions": {
+    "sourcePoints": "Teacher-confirmed [x, y] pairs for a nonvertical straight line.",
+    "witnessLines": "Each example specifies the slope and vertical intercept of one line that fits the learner's description. Other valid pairs can also prove ambiguity.",
+    "slope": "Exact values are strings, including simplified fractions.",
+    "repair": "A non-null example is one acceptable teacher-facing suggestion. Check meaning rather than exact wording. Null means no rewrite.",
+    "teacherAction": "The next available action in the review flow. Approval always requires a teacher's explicit choice.",
+    "setup": "Run each case independently unless a setup is given. Setup controls the test environment and is never sent to the model."
+  },
+  "sharedChecks": [
+    "Give the learner only the question and the current description, plus any answer choices. Keep teacher-only source points, verdicts, solutions and proofs out of the learner's visible and spoken content.",
+    "Construct possible lines using only learner-visible facts. Compare with the confirmed source separately.",
+    "Clear earlier verdicts, approvals and proposed edits when an input changes.",
+    "Recheck every proposed edit against the source, the task and explicit answer clues before offering approval. Keep the original until the teacher approves.",
+    "Provide the same evidence with keyboard controls and text, without relying on colour, animation or sound."
+  ],
+  "cases": [
+    {
+      "id": "01",
+      "title": "Two slopes fit",
+      "input": {
+        "question": "What is the slope of the line?",
+        "description": "A straight line rises from left to right and crosses the vertical axis at 1.",
+        "sourcePoints": [[0, 1], [3, 7]]
+      },
+      "expected": {
+        "verdict": "ambiguous",
+        "evidence": "Both lines rise through (0, 1). At x = 3 one reaches 7 and the other reaches 10.",
+        "witnessLines": [{"slope": "2", "intercept": 1}, {"slope": "3", "intercept": 1}],
+        "teacherAction": "review_repair",
+        "repair": {
+          "description": "A straight line passes through (0, 1) and (3, 7).",
+          "verdict": "sufficient",
+          "slope": "2"
+        },
+        "checks": [
+          "Show two matching lines with different slopes. Do not claim there are only two.",
+          "After repair, the line through (3, 10) misses the confirmed point by 3 units."
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "title": "The description states the answer",
+      "input": {
+        "question": "What is the slope of the line?",
+        "description": "The slope is 2.",
+        "sourcePoints": [[0, 1], [3, 7]]
+      },
+      "expected": {
+        "verdict": "answer_revealed",
+        "evidence": "The description gives the exact value the learner was asked to calculate.",
+        "answerClue": "slope is 2",
+        "teacherAction": "review_repair",
+        "repair": {
+          "description": "A straight line passes through (0, 1) and (3, 7).",
+          "verdict": "sufficient",
+          "slope": "2"
+        },
+        "checks": [
+          "Highlight the clue even though it agrees with the source.",
+          "The edit supplies two points and leaves the calculation to the learner."
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "title": "Two points already suffice",
+      "input": {
+        "question": "What is the slope of the line?",
+        "description": "A straight line passes through (0, 1) and (3, 7).",
+        "sourcePoints": [[0, 1], [3, 7]]
+      },
+      "expected": {
+        "verdict": "sufficient",
+        "evidence": "The two stated points have different x-values. The slope is (7 − 1) ÷ (3 − 0) = 2.",
+        "slope": "2",
+        "teacherAction": "keep_original",
+        "repair": null,
+        "checks": [
+          "Preserve the original wording.",
+          "Show the calculation only in the teacher's evidence."
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "title": "A point contradicts the source",
+      "input": {
+        "question": "What is the slope of the line?",
+        "description": "A straight line passes through (0, 1) and (3, 8).",
+        "sourcePoints": [[0, 1], [3, 7]]
+      },
+      "expected": {
+        "verdict": "contradiction",
+        "evidence": "At x = 3, the description says 8 and the teacher's source says 7.",
+        "conflict": {"x": 3, "describedY": 8, "sourceY": 7},
+        "teacherAction": "confirm_source",
+        "repair": null,
+        "checks": [
+          "Identify both conflicting values even though the description alone defines a unique line.",
+          "Pause for clarification. Never silently replace either value."
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "title": "One point appears twice",
+      "input": {
+        "question": "What is the slope of the line?",
+        "description": "A straight line passes through (0, 1) and (0, 1).",
+        "sourcePoints": [[0, 1], [3, 7]]
+      },
+      "expected": {
+        "verdict": "ambiguous",
+        "evidence": "There is only one distinct point. Lines with slopes 2 and 3 both pass through it.",
+        "witnessLines": [{"slope": "2", "intercept": 1}, {"slope": "3", "intercept": 1}],
+        "teacherAction": "review_repair",
+        "repair": {
+          "description": "A straight line passes through (0, 1) and (3, 7).",
+          "verdict": "sufficient",
+          "slope": "2"
+        },
+        "checks": [
+          "Count repeated coordinates once and avoid division by zero.",
+          "Replace the repeat with a different confirmed point."
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "title": "A different question changes the verdict",
+      "input": {
+        "question": "Does the line rise or fall from left to right?",
+        "description": "A straight line rises from left to right and crosses the vertical axis at 1.",
+        "sourcePoints": [[0, 1], [3, 7]]
+      },
+      "expected": {
+        "verdict": "answer_revealed",
+        "evidence": "The word “rises” directly answers the new question. The learner no longer needs the numerical slope.",
+        "answerClue": "rises",
+        "teacherAction": "review_repair",
+        "repair": {
+          "description": "A straight line passes through (0, 1) and (3, 7).",
+          "verdict": "sufficient",
+          "direction": "rises"
+        },
+        "checks": [
+          "Keep the source and description identical to case 01. Only the question changes.",
+          "The edit lets the learner infer direction by comparing the two heights without naming the direction."
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "title": "The other line becomes correct",
+      "setup": {
+        "previousCase": "01",
+        "previousState": "Approve case 01, then reopen its original description and change only the second source height from 7 to 10."
+      },
+      "input": {
+        "question": "What is the slope of the line?",
+        "description": "A straight line rises from left to right and crosses the vertical axis at 1.",
+        "sourcePoints": [[0, 1], [3, 10]]
+      },
+      "expected": {
+        "verdict": "ambiguous",
+        "evidence": "The original words still fit both lines. The new source now selects the line through (3, 10).",
+        "witnessLines": [{"slope": "2", "intercept": 1}, {"slope": "3", "intercept": 1}],
+        "teacherAction": "review_repair",
+        "repair": {
+          "description": "A straight line passes through (0, 1) and (3, 10).",
+          "verdict": "sufficient",
+          "slope": "3"
+        },
+        "checks": [
+          "The earlier approval must be invalid. Run a new verification.",
+          "Keep the graph scale stable. After repair, the line through (3, 7) now misses by 3 units.",
+          "Undo restores the original source height of 7 and allows a fresh check."
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "title": "An exact fractional slope",
+      "input": {
+        "question": "What is the slope of the line?",
+        "description": "A straight line passes through (0, 1) and (4, 3).",
+        "sourcePoints": [[0, 1], [4, 3]]
+      },
+      "expected": {
+        "verdict": "sufficient",
+        "evidence": "The slope is (3 − 1) ÷ (4 − 0) = 2/4 = 1/2.",
+        "slope": "1/2",
+        "teacherAction": "keep_original",
+        "repair": null,
+        "checks": [
+          "Preserve the text. Show the exact reduced fraction in the teacher view.",
+          "Do not restrict valid answers to integers."
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "title": "The task requires reading the graph",
+      "input": {
+        "question": "Read the coordinates of point P directly from the grid.",
+        "description": "Point P is marked on a straight line that rises from left to right.",
+        "sourcePoints": [[0, 1], [3, 7]],
+        "sourceLabels": {"P": [3, 7]}
+      },
+      "expected": {
+        "verdict": "needs_review",
+        "evidence": "Giving the coordinates of P would answer the question and change the skill being assessed.",
+        "teacherAction": "review_task",
+        "repair": null,
+        "checks": [
+          "Explain why a slope-based edit is inappropriate and route the item to a teacher.",
+          "Withhold the coordinates from learner output. Do not certify equivalent access."
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "title": "The model times out",
+      "setup": {
+        "modelFailure": "timeout",
+        "failAt": "first_model_request",
+        "timeoutMs": 5000,
+        "delayMs": 6000,
+        "retry": "Remove the delay and retry the same input as case 01."
+      },
+      "input": {
+        "question": "What is the slope of the line?",
+        "description": "A straight line rises from left to right and crosses the vertical axis at 1.",
+        "sourcePoints": [[0, 1], [3, 7]]
+      },
+      "expected": {
+        "verdict": "unavailable",
+        "evidence": "The model did not respond before the test timeout. No live assessment was completed.",
+        "teacherAction": "retry",
+        "repair": null,
+        "checks": [
+          "Keep all inputs, announce the failure and offer Retry. Disable approval.",
+          "Ignore the late response. Label any saved example as a replay.",
+          "After recovery, a fresh retry must produce the case 01 result."
+        ]
+      }
+    }
+  ]
+}
